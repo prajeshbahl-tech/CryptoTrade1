@@ -33,7 +33,7 @@ footer{max-width:1200px;margin:auto;padding:0 20px 30px;color:var(--muted);font-
   <div class="brand" style="margin-bottom:18px"><div class="logo">₿</div><div><h1>CRYPTOVERSE</h1><small>INDIVIDUAL ACCESS PORTAL</small></div></div>
   <h2 style="margin:8px 0">Enter your simulation account</h2>
   <p class="muted" style="font-size:13px">Each student enters their name to access an individual investment account. Faculty access includes all student accounts and controls.</p>
-  <label>Access type</label><select id="loginRole"><option value="student">Student team</option><option value="faculty">Faculty / Instructor</option></select>
+  <label>Access type</label><select id="loginRole"><option value="student">Individual student</option><option value="faculty">Faculty / Instructor</option></select>
   <div id="studentLoginFields"><label>Student name</label><input id="studentName" maxlength="60" autocomplete="name" placeholder="Enter your full name"><p class="tiny">Your name is linked to your individual portfolio. Use the same name each time to resume your account.</p></div>
   <div id="facultyLoginFields" class="hidden"><label>Faculty access PIN</label><input id="loginPin" type="password" inputmode="numeric" placeholder="Enter faculty PIN"></div>
   <button class="primary" id="loginBtn" style="width:100%;margin-top:15px">Enter CRYPTOVERSE</button>
@@ -59,7 +59,7 @@ footer{max-width:1200px;margin:auto;padding:0 20px 30px;color:var(--muted);font-
 
   <section id="student" class="grid">
     <div class="card span-12">
-      <div class="row between wrap"><div><div class="eyebrow">Your individual trading account</div><h3 id="selectedTeamTitle" style="font-size:20px;margin:4px 0">Student account</h3><span class="tiny">Your portfolio and transactions are individual to you.</span></div><div class="row"><button id="logoutBtn">Log out</button><div class="pill" id="tradingStatus">TRADING OPEN</div></div></div>
+      <div class="row between wrap"><div><div class="eyebrow">Your individual trading account</div><h3 id="selectedStudentTitle" style="font-size:20px;margin:4px 0">Student account</h3><span class="tiny">Your portfolio and transactions are individual to you.</span></div><div class="row"><button id="logoutBtn">Log out</button><div class="pill" id="tradingStatus">TRADING OPEN</div></div></div>
     </div>
     <div class="card span-12">
       <div class="metrics">
@@ -101,7 +101,7 @@ footer{max-width:1200px;margin:auto;padding:0 20px 30px;color:var(--muted);font-
 
   <section id="leaderboard" class="card hidden">
     <div class="row between wrap"><div><div class="eyebrow">Competition standings</div><h2 style="margin:4px 0 0">Leaderboard</h2></div><span class="pill" id="leaderRound">ROUND 1</span></div>
-    <p class="muted">Rankings use total team wealth: available cash + current crypto value + cumulative withdrawals.</p>
+    <p class="muted">Rankings use total student net worth: available cash + current crypto value + cumulative withdrawals.</p>
     <div id="leaderboardTable"></div>
     <div class="notice section">A high portfolio value is not the only measure of good investing. Review diversification, risk exposure and the reasoning behind each decision.</div>
   </section>
@@ -112,7 +112,7 @@ footer{max-width:1200px;margin:auto;padding:0 20px 30px;color:var(--muted);font-
       <div class="metrics" style="grid-template-columns:repeat(3,1fr)">
         <div class="metricbox"><label>Current round</label><div class="metric" id="facultyRound">1/5</div></div>
         <div class="metricbox"><label>Trading status</label><div class="metric" id="facultyStatus">Open</div></div>
-        <div class="metricbox"><label>Active teams</label><div class="metric">4</div></div>
+        <div class="metricbox"><label>Student accounts</label><div class="metric" id="activeStudentCount">0</div></div>
       </div>
       <h3 class="section">Market event</h3>
       <label>Choose an event for the next round</label>
@@ -133,13 +133,13 @@ footer{max-width:1200px;margin:auto;padding:0 20px 30px;color:var(--muted);font-
     </div>
     <div class="card span-5">
       <h3>Student account administration</h3>
-      <label>Select student account</label><select id="adminTeam"></select>
+      <label>Select student account</label><select id="adminStudent"></select>
       <input id="teamNameInput" placeholder="Correct student name">
       <button style="width:100%;margin-top:9px" id="renameBtn">Update student name</button>
       <label>Starting capital per student (₹)</label><input id="capitalInput" type="number" value="100000" min="1000">
       <button style="width:100%;margin-top:9px" id="capitalBtn">Apply capital (resets balances)</button>
       <h3 class="section">Classroom guidance</h3>
-      <ul class="muted" style="padding-left:18px;font-size:12px"><li>Ask teams to justify each trade.</li><li>Release news before students trade.</li><li>Pause trading during discussion.</li><li>Compare realised and unrealised gains.</li><li>Debrief emotional decision-making.</li></ul>
+      <ul class="muted" style="padding-left:18px;font-size:12px"><li>Ask each student to justify each trade.</li><li>Release news before students trade.</li><li>Pause trading during discussion.</li><li>Compare realised and unrealised gains for each student.</li><li>Debrief emotional decision-making.</li></ul>
     </div>
     
     <div class="card span-12">
@@ -150,15 +150,15 @@ footer{max-width:1200px;margin:auto;padding:0 20px 30px;color:var(--muted);font-
       </div>
       <div class="actions"><button class="primary" id="connectBackend">Save connection & test</button><button id="refreshBackend">Refresh performance data</button></div>
       <div class="tiny section" id="backendMessage">No connection configured. Add your deployed Apps Script URL and classroom key.</div>
-      <h3 class="section">Performance from Google Sheets</h3><div id="backendPerformance"><div class="tiny">Connect the backend to view team performance.</div></div>
+      <h3 class="section">Performance from Google Sheets</h3><div id="backendPerformance"><div class="tiny">Connect the backend to view student performance.</div></div>
       <h3 class="section">Recent student transactions</h3><div id="backendTransactions"><div class="tiny">No backend data loaded.</div></div>
     </div>
 <div class="card span-12">
-      <h3>Individual student performance overview</h3><div id="facultyTeamTable"></div>
+      <h3>Individual student performance overview</h3><div id="facultyStudentTable"></div>
     </div>
   </section>
 </main>
-<footer>CRYPTOVERSE is an educational simulation. All assets, prices, market events and transactions are fictional. Prices move every second using a random simulated market model; they are not live exchange quotes. No real cryptocurrency is purchased, sold or transferred. Student accounts are identified by name on this device; name entry is not secure authentication. Each student should use their own device/browser copy. Faculty can view all student results. This is a local classroom simulation, not centrally synchronized multiplayer.</footer>
+<footer>CRYPTOVERSE is an educational simulation. All assets, prices, market events and transactions are fictional. Prices move every second using a random simulated market model; they are not live exchange quotes. No real cryptocurrency is purchased, sold or transferred. Student accounts are identified by name on this device; name entry is not secure authentication. Each student should use their own device/browser copy. Faculty can view all student results. The Apps Script connection reports student activity to Google Sheets; the simulation balances and market ticker remain local to each browser and are not centrally synchronized.</footer>
 <div id="toast" class="toast hidden"></div>
 <script>
 const ASSETS={BTC:{name:"Bitcoin",symbol:"₿",start:8500000},ETH:{name:"Ethereum",symbol:"Ξ",start:285000},SOL:{name:"Solana",symbol:"◎",start:14500},XRP:{name:"XRP",symbol:"X",start:205}};
@@ -172,15 +172,15 @@ const EVENTS={
  recovery:{title:"Market recovery",body:"Buying interest returns after recent volatility. Risk appetite improves.",moves:{BTC:.11,ETH:.14,SOL:.18,XRP:.10}},
  custom:{title:"Faculty market briefing",body:"The instructor has released a custom market update.",moves:{BTC:0,ETH:0,SOL:0,XRP:0}}
 };
-const freshState=()=>({round:1,capital:100000,prices:Object.fromEntries(Object.entries(ASSETS).map(([k,v])=>[k,v.start])),teams:[],selected:0,nextId:1,trading:true,ended:false,news:{title:"Market open",body:"Investors are optimistic about digital assets. Build your opening strategy."},priceHistory:[{BTC:8500000,ETH:285000,SOL:14500,XRP:205}],facultyPin:"9999",history:["Simulation initialized. Each team has ₹1,00,000 virtual capital."]});
+const freshState=()=>({round:1,capital:100000,prices:Object.fromEntries(Object.entries(ASSETS).map(([k,v])=>[k,v.start])),teams:[],selected:0,nextId:1,trading:true,ended:false,news:{title:"Market open",body:"Investors are optimistic about digital assets. Build your opening strategy."},priceHistory:[{BTC:8500000,ETH:285000,SOL:14500,XRP:205}],facultyPin:"9999",history:["Simulation initialized. Each student has ₹1,00,000 virtual capital."]});
 let state;
 try{state=JSON.parse(localStorage.getItem("cryptoverse_v1"))||freshState()}catch(e){state=freshState()}
 let session={role:null,team:null};
-let backendConfig={url:localStorage.getItem("cryptoverse_backend_url")||"",key:localStorage.getItem("cryptoverse_backend_key")||""};
+let backendConfig={url:localStorage.getItem("cryptoverse_backend_url")||"https://script.google.com/macros/s/AKfycbyRhNbLdihoiH0UD0b1JsSKPYDXnEqlVHViEV7tmKFvGk263WciIglRTvel3Eg3ML8I1w/exec",key:localStorage.getItem("cryptoverse_backend_key")||""};
 let lastSnapshotSent=0;
 if(!state.priceHistory) state.priceHistory=[{...state.prices}];
 if(!Array.isArray(state.teams)) state.teams=[];
-if(state.teams.length && state.teams.every(t=>/^Team (Alpha|Beta|Gamma|Delta)$/.test(t.name))) state.teams=[];
+if(state.teams.length && state.teams.every(t=>/^Student (Alpha|Beta|Gamma|Delta)$/.test(t.name))) state.teams=[];
 if(!Number.isFinite(state.nextId)) state.nextId=state.teams.reduce((m,t)=>Math.max(m,(Number(t.id)||0)+1),0);
 if(!state.facultyPin) state.facultyPin="9999";
 const $=id=>document.getElementById(id);
@@ -237,11 +237,11 @@ async function connectBackend(){
 }
 async function refreshBackend(){
  if(!backendReady())return backendStatus("NOT CONNECTED","Configure the Apps Script URL and API key first.");
- backendStatus("SYNCING","Loading team performance…");
+ backendStatus("SYNCING","Loading student performance…");
  try{
-  const r=await backendCall("dashboard",{}),teams=r.teams||[],tx=r.transactions||[];
-  $("backendPerformance").innerHTML=teams.length?`<table><thead><tr><th>Team</th><th>Round</th><th>Cash</th><th>Crypto value</th><th>Withdrawn</th><th>Total wealth</th><th>Return</th><th>Last update</th></tr></thead><tbody>${teams.map(t=>`<tr><td><b>${esc(t.teamName)}</b></td><td>${t.round||1}</td><td>${money(+t.cash||0)}</td><td>${money(+t.holdingsValue||0)}</td><td>${money(+t.withdrawn||0)}</td><td><b>${money(+t.totalWealth||0)}</b></td><td class="${+t.returnPct>=0?'positive':'negative'}">${(+t.returnPct||0).toFixed(2)}%</td><td>${esc(t.timestamp||"")}</td></tr>`).join("")}</tbody></table>`:'<div class="tiny">No snapshots received yet. A team snapshot is sent at login, after trades and withdrawals, and periodically while the portal is open.</div>';
-  $("backendTransactions").innerHTML=tx.length?`<table><thead><tr><th>Time</th><th>Team</th><th>Round</th><th>Action</th><th>Asset</th><th>Quantity</th><th>Value</th></tr></thead><tbody>${tx.map(x=>`<tr><td>${esc(x.timestamp||"")}</td><td>${esc(x.teamName||"")}</td><td>${x.round||""}</td><td>${esc(x.action||"")}</td><td>${esc(x.asset||"—")}</td><td>${(+x.quantity||0).toFixed(5)}</td><td>${money(+x.amount||0)}</td></tr>`).join("")}</tbody></table>`:'<div class="tiny">No transactions recorded yet.</div>';
+  const r=await backendCall("dashboard",{}),teams=r.teams||[],tx=r.transactions||[];if($("activeStudentCount"))$("activeStudentCount").textContent=teams.length;
+  $("backendPerformance").innerHTML=teams.length?`<table><thead><tr><th>Student</th><th>Round</th><th>Cash</th><th>Crypto value</th><th>Withdrawn</th><th>Total wealth</th><th>Return</th><th>Last update</th></tr></thead><tbody>${teams.map(t=>`<tr><td><b>${esc(t.teamName)}</b></td><td>${t.round||1}</td><td>${money(+t.cash||0)}</td><td>${money(+t.holdingsValue||0)}</td><td>${money(+t.withdrawn||0)}</td><td><b>${money(+t.totalWealth||0)}</b></td><td class="${+t.returnPct>=0?'positive':'negative'}">${(+t.returnPct||0).toFixed(2)}%</td><td>${esc(t.timestamp||"")}</td></tr>`).join("")}</tbody></table>`:'<div class="tiny">No student snapshots received yet. A snapshot is sent at login, after trades and withdrawals, and periodically while the portal is open.</div>';
+  $("backendTransactions").innerHTML=tx.length?`<table><thead><tr><th>Time</th><th>Student</th><th>Round</th><th>Action</th><th>Asset</th><th>Quantity</th><th>Value</th></tr></thead><tbody>${tx.map(x=>`<tr><td>${esc(x.timestamp||"")}</td><td>${esc(x.teamName||"")}</td><td>${x.round||""}</td><td>${esc(x.action||"")}</td><td>${esc(x.asset||"—")}</td><td>${(+x.quantity||0).toFixed(5)}</td><td>${money(+x.amount||0)}</td></tr>`).join("")}</tbody></table>`:'<div class="tiny">No student transactions recorded yet.</div>';
   backendStatus("CONNECTED",`Updated ${new Date().toLocaleTimeString()}: ${teams.length} teams, ${tx.length} recent transactions.`);
  }catch(e){backendStatus("CONNECTION ISSUE",e.message);}
 }
@@ -249,7 +249,7 @@ function render(){
  $("roundPill").textContent=`ROUND ${Math.min(state.round,5)} / 5`;
  $("roundDots").innerHTML=Array.from({length:5},(_,i)=>`<div class="rounddot ${i+1<state.round?'done':i+1===state.round?'current':''}">${i+1}</div>`).join("");
  const t=team(),hv=value(t),nw=wealth(t),ret=pct(t);
- $("selectedTeamTitle").textContent=t.name;$("netWorth").textContent=money(nw);$("cashBalance").textContent=money(t.cash);$("holdingsValue").textContent=money(hv);$("withdrawnValue").textContent=money(t.withdrawn);
+ $("selectedStudentTitle").textContent=t.name;$("netWorth").textContent=money(nw);$("cashBalance").textContent=money(t.cash);$("holdingsValue").textContent=money(hv);$("withdrawnValue").textContent=money(t.withdrawn);
  $("overallReturn").textContent=(ret>=0?"+":"")+ret.toFixed(2)+"% overall return";$("overallReturn").className="tiny "+(ret>=0?"positive":"negative");
  $("tradingStatus").textContent=state.ended?"GAME COMPLETE":state.trading?"TRADING OPEN":"TRADING PAUSED";
  $("tradingStatus").style.color=state.ended?"var(--amber)":state.trading?"var(--green)":"var(--red)";
@@ -263,11 +263,11 @@ function render(){
  $("facultyRound").textContent=`${Math.min(state.round,5)}/5`;$("facultyStatus").textContent=state.ended?"Complete":state.trading?"Open":"Paused";
  $("advanceBtn").disabled=state.ended;$("advanceBtn").textContent=state.ended?"Simulation completed":state.round===5?"End simulation & reveal results":"Close trading & advance market";
  $("toggleTrading").textContent=state.trading?"Pause trading":"Resume trading";$("toggleTrading").disabled=state.ended;
- $("adminTeam").innerHTML=state.teams.map((x,i)=>`<option value="${i}">${esc(x.name)}</option>`).join("");
- $("facultyTeamTable").innerHTML=leaderRows();
+ $("adminStudent").innerHTML=state.teams.map((x,i)=>`<option value="${i}">${esc(x.name)}</option>`).join("");
+ $("facultyStudentTable").innerHTML=leaderRows();
 }
-function renderLeaderboard(){const sorted=[...state.teams].sort((a,b)=>wealth(b)-wealth(a));$("leaderRound").textContent=state.ended?"FINAL RESULTS":`ROUND ${state.round}`;$("leaderboardTable").innerHTML=`<table><thead><tr><th>Rank</th><th>Team</th><th>Net worth</th><th>Return</th><th>Cash</th><th>Withdrawn</th></tr></thead><tbody>${sorted.map((t,i)=>`<tr><td>${["🥇","🥈","🥉","4"][i]}</td><td><b>${esc(t.name)}</b></td><td><b>${money(wealth(t))}</b></td><td class="${pct(t)>=0?'positive':'negative'}">${pct(t)>=0?'+':''}${pct(t).toFixed(2)}%</td><td>${money(t.cash)}</td><td>${money(t.withdrawn)}</td></tr>`).join("")}</tbody></table>`}
-function leaderRows(){return `<table><thead><tr><th>Team</th><th>Cash</th><th>Crypto value</th><th>Withdrawn</th><th>Total wealth</th><th>Return</th></tr></thead><tbody>${state.teams.map(t=>`<tr><td>${esc(t.name)}</td><td>${money(t.cash)}</td><td>${money(value(t))}</td><td>${money(t.withdrawn)}</td><td><b>${money(wealth(t))}</b></td><td class="${pct(t)>=0?'positive':'negative'}">${pct(t).toFixed(2)}%</td></tr>`).join("")}</tbody></table>`}
+function renderLeaderboard(){const sorted=[...state.teams].sort((a,b)=>wealth(b)-wealth(a));$("leaderRound").textContent=state.ended?"FINAL RESULTS":`ROUND ${state.round}`;$("leaderboardTable").innerHTML=`<table><thead><tr><th>Rank</th><th>Student</th><th>Net worth</th><th>Return</th><th>Cash</th><th>Withdrawn</th></tr></thead><tbody>${sorted.map((t,i)=>`<tr><td>${["🥇","🥈","🥉","4"][i]}</td><td><b>${esc(t.name)}</b></td><td><b>${money(wealth(t))}</b></td><td class="${pct(t)>=0?'positive':'negative'}">${pct(t)>=0?'+':''}${pct(t).toFixed(2)}%</td><td>${money(t.cash)}</td><td>${money(t.withdrawn)}</td></tr>`).join("")}</tbody></table>`}
+function leaderRows(){return `<table><thead><tr><th>Student</th><th>Cash</th><th>Crypto value</th><th>Withdrawn</th><th>Total wealth</th><th>Return</th></tr></thead><tbody>${state.teams.map(t=>`<tr><td>${esc(t.name)}</td><td>${money(t.cash)}</td><td>${money(value(t))}</td><td>${money(t.withdrawn)}</td><td><b>${money(wealth(t))}</b></td><td class="${pct(t)>=0?'positive':'negative'}">${pct(t).toFixed(2)}%</td></tr>`).join("")}</tbody></table>`}
 function chartCard(k){
  const hist=state.priceHistory||[state.prices],allVals=hist.map(h=>h[k]).filter(v=>Number.isFinite(v));
  const vals=allVals.slice(-90);
@@ -306,8 +306,8 @@ $("assetSelect").addEventListener("change",updateEstimate);$("tradeQty").addEven
 $("buyBtn").onclick=()=>trade("buy");$("sellBtn").onclick=()=>trade("sell");$("withdrawBtn").onclick=withdraw;
 $("advanceBtn").onclick=advance;
 $("toggleTrading").onclick=()=>{if(state.ended)return;state.trading=!state.trading;save();render();toast(state.trading?"Trading resumed.":"Trading paused by faculty.")};
-$("resetBtn").onclick=()=>{if(confirm("Reset all teams, balances, prices and transaction history? This cannot be undone.")){state=freshState();save();render();toast("Simulation reset.")}};
-$("renameBtn").onclick=()=>{const i=Number($("adminTeam").value),name=$("teamNameInput").value.trim();if(!name)return toast("Enter a team name.");state.teams[i].name=name;state.teams[i].log.unshift("Team renamed to "+name+".");$("teamNameInput").value="";save();render();toast("Team name updated.")};
+$("resetBtn").onclick=()=>{if(confirm("Reset all student accounts, balances, prices and transaction history? This cannot be undone.")){state=freshState();save();render();toast("Simulation reset.")}};
+$("renameBtn").onclick=()=>{const i=Number($("adminStudent").value),name=$("teamNameInput").value.trim();if(!name)return toast("Enter a student name.");state.teams[i].name=name;state.teams[i].log.unshift("Student name updated to "+name+".");$("teamNameInput").value="";save();render();toast("Student name updated.")};
 $("capitalBtn").onclick=()=>{const n=Number($("capitalInput").value);if(!Number.isFinite(n)||n<1000)return toast("Enter starting capital of at least ₹1,000.");if(!confirm("Applying new capital resets all student balances, holdings and transaction logs. Continue?"))return;state=freshState();state.capital=n;state.teams.forEach(t=>t.cash=n);save();render();toast("Starting capital updated and game reset.")};
 $("eventSelect").onchange=()=>{const e=EVENTS[$("eventSelect").value];$("eventText").placeholder=e.body};
 function enterPortal(){
